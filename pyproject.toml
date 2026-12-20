@@ -28,6 +28,7 @@ dynamic = ["version"]
 [project.optional-dependencies]
 "zstd" = ["pyzstd; python_version < '3.14'"]
 "vector" = ["numpy"]
+"sqlalchemy" = ["sqlalchemy>=2.0"]
 
 [project.urls]
 "Project" = "https://github.com/nakagami/CyMySQL/"
@@ -41,4 +42,7 @@ include = ["cymysql*"]
 
 [tool.setuptools.package-data]
 cymysql = ["py.typed"]
+
+[project.entry-points."sqlalchemy.dialects"]
+"mysql.cymysql_async" = "cymysql.aio.sqlalchemy:dialect"
 

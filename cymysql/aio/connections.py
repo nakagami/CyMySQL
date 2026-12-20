@@ -47,13 +47,13 @@ class AsyncConnection(Connection):
 
         if self.sql_mode is not None:
             c = self.cursor()
-            c.execute("SET sql_mode=%s", (self.sql_mode,))
+            await c.execute("SET sql_mode=%s", (self.sql_mode,))
 
         if self.init_command is not None:
             c = self.cursor()
-            c.execute(self.init_command)
+            await c.execute(self.init_command)
 
-            self.commit()
+            await self.commit()
 
     async def close(self) -> None:
         ''' Send the quit message and close the socket '''

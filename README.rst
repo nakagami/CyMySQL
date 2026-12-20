@@ -75,6 +75,23 @@ Use connect
        print(await cur.fetchall())
    asyncio.run(conn_example())
 
+SQLAlchemy asyncio
+++++++++++++++++++
+
+CyMySQL can be used with SQLAlchemy's asynchronous engine through the
+``cymysql_async`` dialect.  Install SQLAlchemy support and use the
+``mysql+cymysql_async`` URL:
+
+::
+
+   $ pip install "cymysql[sqlalchemy]"
+
+   from sqlalchemy.ext.asyncio import create_async_engine
+
+   engine = create_async_engine(
+       "mysql+cymysql_async://root:password@127.0.0.1/database_name"
+   )
+
 Use pool
 ::
 
